@@ -1,0 +1,20 @@
+apiVersion: policy.gradle.com/v1
+kind: UnusedAsset
+metadata:
+  name: footprint-unused-180d
+  labels:
+    policy.example.com/java: build
+    owner: PlatformEngineering
+    scope: dev-test
+spec:
+  labels:
+    devsecops.example.com/compliance/severity: low
+    policy.example.com/enforcement/point: catalog
+    policy.example.com/lifecycle/gate: retirement
+  description: Flag catalog assets with no consuming projects for at least 180 days.
+  remediation: Retire the asset to cold archive; usage history is retained in the ledger and the move is reversible.
+  matchingStrategy: none-match
+  unusedThresholdDays: 180
+  minConsumers: 1
+  disposition: retire
+  footprintSource: build-provenance

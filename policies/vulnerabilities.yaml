@@ -1,0 +1,34 @@
+apiVersion: policy.gradle.com/v1
+kind: DependencyScoring
+metadata:
+  name: vulnerabilities
+  labels:
+    policy.example.com/java: build
+    owner: SecurityEngineering
+    scope: dev-test
+spec:
+  description: Score dependency health by vulnerability remediation SLO; builds below the baseline fail the security gate.
+  remediation: Upgrade flagged dependencies to a fixed version within the severity SLO. See the dependency health dashboard.
+  baseline: 80
+  tiers:
+    - name: Platinum
+      minScore: 95
+    - name: Gold
+      minScore: 90
+    - name: Silver
+      minScore: 75
+    - name: Bronze
+      minScore: 60
+  weightRules:
+    categoryWeights:
+      VULNERABILITY: 100
+  scoringRules:
+    vulnerability:
+      - purlPatterns:
+          - "**"
+        slo:
+          critical: 7d
+          high: 30d
+          medium: 90d
+          low: 0
+        reason: "Estate-wide vulnerability remediation SLO"

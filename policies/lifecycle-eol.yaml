@@ -1,0 +1,32 @@
+apiVersion: policy.gradle.com/v1
+kind: DependencyScoring
+metadata:
+  name: lifecycle-eol
+  labels:
+    policy.example.com/java: build
+    owner: DevSecOps
+    scope: dev-test
+spec:
+  description: Score dependency health by end-of-life exposure; builds below the baseline fail the lifecycle gate for depending on end-of-life components.
+  remediation: Migrate off end-of-life components to a maintained replacement within the SLO. See the dependency health dashboard.
+  baseline: 80
+  tiers:
+    - name: Platinum
+      minScore: 95
+    - name: Gold
+      minScore: 90
+    - name: Silver
+      minScore: 75
+    - name: Bronze
+      minScore: 60
+  weightRules:
+    categoryWeights:
+      EOL: 100
+  scoringRules:
+    eol:
+      - purlPatterns:
+          - "**"
+        slo:
+          endOfLife: 0
+          approachingEndOfLife: 180d
+        reason: "Estate-wide end-of-life exposure SLO"

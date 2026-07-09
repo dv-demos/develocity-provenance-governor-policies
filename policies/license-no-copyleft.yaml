@@ -1,0 +1,22 @@
+apiVersion: policy.gradle.com/v1
+kind: License
+metadata:
+  name: license-no-copyleft
+  labels:
+    policy.example.com/java: build
+    policy.example.com/deployment: saas
+    owner: LegalCompliance
+    scope: dev-test
+spec:
+  labels:
+    devsecops.example.com/compliance/severity: critical
+    policy.example.com/enforcement/point: build
+    policy.example.com/lifecycle/gate: compliance
+  description: Disallow dependencies under strong (network) copyleft licenses. AGPL's copyleft triggers on network use, so it is incompatible with distributing SaaS/hosted software even when nothing is shipped to end users.
+  remediation: Replace the dependency with a permissively licensed alternative.
+  matchingStrategy: none-match
+  licenses:
+    - spdxId: AGPL-3.0-only
+    - spdxId: AGPL-3.0-or-later
+    - spdxId: GPL-2.0-only
+    - spdxId: GPL-3.0-only
